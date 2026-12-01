@@ -1,0 +1,35 @@
+%{
+#include<stdio.h>
+#include<stdlib.h>
+}%
+
+%%
+input 
+	: /*empty*/
+	| E Newline
+	;
+line 
+	: E NEWLINE {printf("Result : VALID expression (accepted by) the grammer)\n\n"}
+	| error NEWLINE {printf("Result : Invalid expression \n\n") yyerror;}
+	;
+E
+	: E PLUS T
+	| T
+	;
+T
+	: T MUL F
+	| F
+	;
+F
+	: DIGIT
+	;
+%%
+void yyerror(const char *s){
+	printf("Syntax error %s/n", s);
+}
+
+int main(void){
+	printf("Enter expression (Ctrl + D to quit) : \n");
+	yyparse();
+	return 0;
+}

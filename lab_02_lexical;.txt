@@ -1,0 +1,22 @@
+%{
+ #include<stdio.h>
+}%
+
+%%
+[0-9]*[13579] {printf("Odd Number : %s\n", yytext);}
+[0-9]*[02468] {printf("Even Number : %s\n", yytext);}
+[0-9]+\.[0-9]+ {printf("Float : %s\n", yytext);}
+[a-zA-Z][a-zA-Z0=9]* {printf("Indentifier : %s\n", yytext);}
+[\t\n]+ {printf("Whitespace");}
+. {printf("Invalid : %s\n", yytext);}
+%%
+
+int main(){
+	printf("Enter input : \n);
+	yylex();
+        return 0;
+}
+
+int yywrap(){
+	return 1;
+}

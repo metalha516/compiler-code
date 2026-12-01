@@ -1,0 +1,32 @@
+%{
+ #include<stdio.h>
+}%
+
+%%
+"int" {printf("KEYWORD : %s\n", yytext);}
+"if" {printf("KEYWORD : %s\n", yytext);}
+"return" {printf("KEYWORD : %s\n", yytext);}
+"==" {printf("OPERATOR : %s\n", yytext);}
+"=" {printf("OPERATOR : %s\n", yytext);}
+"+" {printf("OPERATOR : %s\n", yytext);}
+[0-9]+ {printf("OPERAND : %s\n", yytext);}
+[a-zA-Z][a-zA-Z0=9]* {printf("Indentifier : %s\n", yytext);}
+"(" {printf("SYMBOL : %s\n", yytext);}
+")" {printf("SYMBOL : %s\n", yytext);}
+"{" {printf("SYMBOL : %s\n", yytext);}
+"}" {printf("SYMBOL : %s\n", yytext);}
+"," {printf("SYMBOL : %s\n", yytext);}
+";" {printf("SYMBOL : %s\n", yytext);}
+[\t\n]+ {printf("Whitespace");}
+. {printf("Invalid : %s\n", yytext);}
+%%
+
+int main(){
+	printf("Enter input : \n);
+	yylex();
+        return 0;
+}
+
+int yywrap(){
+	return 1;
+}
